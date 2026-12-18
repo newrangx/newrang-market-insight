@@ -122,49 +122,60 @@
   [data-theme="dark"] .ico-moon{display:none}
 
   /* ---------- layout ---------- */
-  .wrap{max-width:1180px; margin:0 auto; padding:18px 24px 60px}
+  .wrap{max-width:1180px; margin:0 auto; padding:14px 24px 60px}
   .error-box{
     margin-top:18px; padding:18px 20px; border:1px solid var(--line); border-radius:14px;
     background:var(--surface); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
   }
   .error-box p{font-size:15px; color:var(--ink-2)}
 
-  /* ---------- date strip ---------- */
-  .date-strip{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-height:44px}
-  .date-chip{
-    display:inline-flex; align-items:baseline; gap:5px;
-    height:40px; padding:0 15px; border-radius:999px;
+  /* ---------- date nav (centered) ---------- */
+  .datenav{
+    display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:8px;
+    max-width:560px; margin:10px auto 0; text-align:center;
+  }
+  .dn-arrow{
+    width:44px; height:44px; border-radius:12px;
     border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
-    font-size:14.5px; font-weight:700; letter-spacing:-.01em;
+    display:grid; place-items:center;
+    transition:background-color .14s ease, border-color .14s ease, color .14s ease, opacity .14s ease;
+  }
+  .dn-arrow:hover:not(:disabled){background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
+  .dn-arrow:disabled{opacity:.3; cursor:default}
+  .dn-arrow svg{width:20px; height:20px}
+  .dn-center{min-width:0}
+  .dn-date{
+    font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.25;
+    font-variant-numeric:tabular-nums;
+  }
+  .dn-date span{font-size:14.5px; font-weight:600; color:var(--ink-3); letter-spacing:0; margin-left:4px}
+  .dn-sub{font-size:12.5px; color:var(--ink-3); margin-top:2px}
+  .dn-actions{display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .dn-pick{
+    display:inline-flex; align-items:center; gap:6px;
+    min-height:38px; padding:0 14px; border-radius:999px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+    font-size:13.5px; font-weight:700;
     transition:background-color .14s ease, border-color .14s ease, color .14s ease;
   }
-  .date-chip .thin{font-size:13px; color:var(--ink-3)}
-  .date-chip:hover{border-color:var(--line-strong); color:var(--ink)}
-  .date-chip.is-active{background:var(--solid); border-color:var(--solid); color:var(--solid-ink)}
-  .date-chip.is-active .thin{color:inherit; opacity:.62}
-  .date-note{margin-left:auto; font-size:12.5px; white-space:nowrap}
+  .dn-pick:hover{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
+  .dn-pick svg{width:15px; height:15px}
+  .dn-latest{
+    display:inline-flex; align-items:center; min-height:38px; padding:0 12px; border-radius:999px;
+    border:1px solid var(--line); background:transparent; color:var(--ink-2); font-size:13px; font-weight:700;
+  }
+  .dn-latest:hover{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
 
   /* ---------- blocks ---------- */
-  .block{margin-top:26px}
+  .block{margin-top:24px}
   .block-head{
-    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
-    padding-bottom:10px; border-bottom:1px solid var(--line); margin-bottom:14px;
+    display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap;
+    padding-bottom:10px; border-bottom:1px solid var(--line); margin-bottom:10px;
   }
   .block-head h2{font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1.3}
   .block-meta{font-size:13px; color:var(--ink-3); font-weight:400}
-  .block-meta.push{margin-left:auto}
 
-  .panel{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:16px 18px 14px; box-shadow:var(--shadow-card);
-  }
-  .panel-title{
-    font-size:12.5px; font-weight:700; color:var(--ink-3); letter-spacing:.02em;
-    display:flex; align-items:baseline; gap:6px; margin-bottom:4px;
-  }
-  .panel-title .count{font-weight:400}
-
-  /* ---------- source chips ---------- */
+  /* ---------- source chips / filter ---------- */
   .src-chip{
     display:inline-flex; align-items:center; gap:5px;
     font-size:12px; font-weight:700; line-height:1.4; letter-spacing:-.01em;
@@ -174,11 +185,68 @@
   .src-chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
   .src-chip.gemini{color:var(--gemini)}
   .src-chip.muse{color:var(--muse)}
+  .src-filter{
+    display:inline-flex; gap:2px; padding:3px;
+    border:1px solid var(--line); border-radius:999px; background:var(--surface);
+  }
+  .src-filter button{
+    min-height:32px; padding:0 12px; border-radius:999px;
+    font-size:13px; font-weight:700; color:var(--ink-3);
+    transition:background-color .14s ease, color .14s ease;
+  }
+  .src-filter button:hover:not(:disabled){color:var(--ink)}
+  .src-filter button.is-on{background:var(--accent-soft); color:var(--ink)}
+  .src-filter button:disabled{opacity:.35; cursor:default}
 
-  /* ---------- today ---------- */
-  .today-grid{display:grid; grid-template-columns:1.35fr 1fr; gap:12px; align-items:start}
-  .core-item{padding:11px 0; border-top:1px solid var(--line)}
-  .core-item:first-child{border-top:0; padding-top:4px}
+  /* ---------- channel source links ---------- */
+  .ch-links{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px}
+  .ch-link{
+    display:inline-flex; align-items:center; gap:7px;
+    min-height:40px; padding:0 12px; border-radius:10px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+    font-size:12.5px; transition:border-color .14s ease, background-color .14s ease;
+  }
+  .ch-link:hover{border-color:var(--line-strong); background:var(--surface-2)}
+  .ch-link .ch-go{font-size:13px; font-weight:700; color:var(--ink)}
+
+  /* ---------- hidden bar ---------- */
+  .hidden-bar{
+    display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px;
+    margin-top:10px; padding:9px 12px; border:1px solid var(--line); border-radius:10px;
+    background:var(--surface-2); font-size:13px; color:var(--ink-2);
+  }
+  .hidden-bar .lnk{
+    font-size:13px; font-weight:700; color:var(--ink);
+    text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:3px;
+  }
+  .hidden-bar .lnk:hover{text-decoration-color:var(--ink-3)}
+
+  /* ---------- unified flow ---------- */
+  .flow-sec{margin-top:6px}
+  .flow-sec + .flow-sec{margin-top:24px}
+  .flow-head{
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+    padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+  .flow-head h3{font-size:16.5px; font-weight:800; letter-spacing:-.025em; line-height:1.3}
+  .flow-head .count{font-size:13px; color:var(--ink-3); font-weight:400}
+  .flow-head .flow-meta{margin-left:auto; font-size:12.5px; color:var(--ink-3)}
+
+  .flow-item{display:flex; align-items:flex-start; gap:12px; padding:13px 0; border-top:1px solid var(--line)}
+  .flow-list > .flow-item:first-child{border-top:0}
+  .flow-empty{padding:12px 0; font-size:14px}
+  .fi-main{flex:1; min-width:0}
+  .fi-actions{flex:none; display:flex; gap:6px}
+  .act-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    min-height:36px; padding:0 10px; border-radius:9px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+    font-size:12.5px; font-weight:700; white-space:nowrap;
+    transition:background-color .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .act-btn:hover{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
+  .act-btn svg{width:13px; height:13px}
+
   .core-text{font-size:16.5px; font-weight:650; line-height:1.5; letter-spacing:-.02em; word-break:keep-all}
   .core-meta{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin-top:6px; font-size:12.5px; color:var(--ink-3); line-height:1.45}
   .core-source{
@@ -188,16 +256,12 @@
   .core-source:hover{text-decoration-color:var(--ink-3)}
   .core-source.plain{text-decoration:none}
 
-  .check-item{display:flex; align-items:flex-start; gap:10px; padding:11px 0; border-top:1px solid var(--line)}
-  .check-item:first-child{border-top:0; padding-top:4px}
+  .check-main{display:flex; align-items:flex-start; gap:10px}
   .chk-box{flex:none; width:18px; height:18px; margin-top:3px; border:1.6px solid var(--line-strong); border-radius:5px}
   .check-text{font-size:15.5px; font-weight:600; line-height:1.55; letter-spacing:-.015em}
 
-  .sub-head{display:flex; align-items:baseline; gap:8px; margin:24px 0 10px}
-  .sub-head h3{font-size:17px; font-weight:800; letter-spacing:-.025em}
-  .sub-head .sub-meta{font-size:12.5px; color:var(--ink-3); font-weight:400; margin-left:auto}
-
-  .action-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
+  /* ---------- action cards ---------- */
+  .action-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; margin-top:12px}
   .action-card{
     background:var(--surface); border:1px solid var(--line); border-radius:14px;
     padding:15px 17px 12px; box-shadow:var(--shadow-card);
@@ -227,35 +291,14 @@
   }
   .copy-btn:hover{background:var(--surface-3); border-color:var(--line-strong); color:var(--ink)}
   .copy-btn svg{width:13px; height:13px}
+  .action-card > .fi-actions{justify-content:flex-end; margin-top:6px}
 
-  /* ---------- channels ---------- */
-  .channel-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
-  .channel-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:16px 18px 14px; box-shadow:var(--shadow-card);
-  }
-  .ch-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-bottom:11px; border-bottom:1px solid var(--line)}
-  .ch-title{display:flex; align-items:center; gap:7px}
-  .ch-dot{width:7px; height:7px; border-radius:50%; flex:none}
-  .ch-dot.gemini{background:var(--gemini)}
-  .ch-dot.muse{background:var(--muse)}
-  .ch-head h3{font-size:17.5px; font-weight:800; letter-spacing:-.03em}
-  .ch-time{font-size:12.5px; white-space:nowrap}
-  .ch-sec{margin-top:14px}
-  .ch-sec > h4{font-size:12px; font-weight:700; color:var(--ink-3); letter-spacing:.03em; margin-bottom:5px}
-  .ch-core-item{padding:8px 0; border-top:1px solid var(--line)}
-  .ch-core-item:first-child{border-top:0; padding-top:2px}
-  .ch-core-text{font-size:15px; font-weight:600; line-height:1.5; letter-spacing:-.015em}
-  .ch-core-item .core-meta{margin-top:4px}
-  .ch-act{padding:8px 0; border-top:1px solid var(--line)}
-  .ch-act:first-child{border-top:0; padding-top:2px}
-  .cha-top{font-size:14.5px; line-height:1.45; letter-spacing:-.01em}
-  .cha-top b{font-weight:800}
-  .cha-what{color:var(--ink-2); font-weight:600}
-  .cha-how{font-size:13.5px; color:var(--ink-2); line-height:1.5; margin-top:3px; padding-left:13px; position:relative}
-  .cha-how::before{content:"→"; position:absolute; left:0; color:var(--ink-3); font-weight:400}
-  .ch-check{font-size:14.5px; line-height:1.55; color:var(--ink); font-weight:500}
-  .ch-more{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+  /* ---------- hidden list ---------- */
+  .hidden-sec{margin-top:28px}
+  .hidden-item .hidden-meta{display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; font-size:12px}
+  .kind-tag{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--surface-3); color:var(--ink-2)}
+  .state-tag{font-size:12px; color:var(--ink-3); margin-left:2px}
+  .hidden-text{font-size:14.5px; font-weight:600; line-height:1.5; color:var(--ink-2); margin-top:5px}
 
   /* ---------- buttons ---------- */
   .btn{
@@ -274,25 +317,6 @@
   .btn.full{width:100%}
   .btn svg{width:16px; height:16px}
 
-  /* ---------- archive ---------- */
-  .archive-list{
-    border:1px solid var(--line); border-radius:14px; background:var(--surface);
-    overflow:hidden; box-shadow:var(--shadow-card);
-  }
-  .archive-row{
-    display:grid; grid-template-columns:92px minmax(0,1fr) auto; gap:14px; align-items:center;
-    padding:14px 18px; border-top:1px solid var(--line);
-  }
-  .archive-row:first-child{border-top:0}
-  .archive-row.is-active{background:var(--surface-2)}
-  .ar-date{display:flex; align-items:baseline; gap:5px}
-  .ar-date b{font-size:17px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
-  .ar-date .thin{font-size:13px}
-  .ar-top{display:flex; align-items:center; flex-wrap:wrap; gap:6px}
-  .ar-count{font-size:12.5px; margin-left:2px}
-  .ar-sum{font-size:14px; color:var(--ink-2); line-height:1.5; margin-top:5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-  .ar-btns{display:flex; gap:6px; flex:none}
-
   /* ---------- request ---------- */
   .request-card{
     background:var(--surface); border:1px solid var(--line); border-radius:14px;
@@ -309,6 +333,42 @@
     margin-top:30px; padding-top:14px; border-top:1px solid var(--line);
     display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; color:var(--ink-3);
   }
+
+  /* ---------- picker (다른 날짜 인사이트 선택) ---------- */
+  .picker-scrim{position:fixed; inset:0; z-index:50; background:var(--overlay); opacity:0; pointer-events:none; transition:opacity .18s ease}
+  .picker-scrim.is-on{opacity:1; pointer-events:auto}
+  .picker{
+    position:fixed; z-index:55; left:50%; top:50%;
+    width:min(560px, calc(100vw - 32px)); max-height:min(80vh, 740px);
+    transform:translate(-50%,-48%) scale(.98); opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    box-shadow:var(--shadow-lg); display:flex; flex-direction:column;
+  }
+  .picker.is-on{opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1)}
+  .picker-head{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    padding:16px 18px 12px; border-bottom:1px solid var(--line);
+  }
+  .picker-head h3{font-size:17.5px; font-weight:800; letter-spacing:-.025em; line-height:1.3}
+  .picker-head p{font-size:12.5px; color:var(--ink-3); margin-top:3px; line-height:1.45}
+  .picker-body{padding:12px 18px 16px; overflow-y:auto; overscroll-behavior:contain}
+  .pick-row{
+    display:block; width:100%; text-align:left;
+    padding:12px; border:1px solid var(--line); border-radius:12px;
+    background:var(--surface);
+    transition:background-color .14s ease, border-color .14s ease;
+  }
+  .pick-row + .pick-row{margin-top:8px}
+  .pick-row:hover{background:var(--surface-2); border-color:var(--line-strong)}
+  .pick-row.is-active{border-color:var(--accent); background:var(--accent-soft)}
+  .pick-date{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px}
+  .pick-date b{font-size:16.5px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .pick-new{font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--surface-3); color:var(--ink-2)}
+  .pick-meta{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin-top:5px; font-size:12.5px}
+  .pick-sum{font-size:13.5px; color:var(--ink-2); margin-top:5px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .picker-foot{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+  .picker-foot .thin{font-size:12px; line-height:1.45}
 
   /* ---------- drawer ---------- */
   .scrim{position:fixed; inset:0; z-index:40; background:var(--overlay); opacity:0; pointer-events:none; transition:opacity .18s ease}
@@ -365,28 +425,29 @@
   [data-theme="dark"] .toast{background:#E5E7EB; color:#111827}
 
   /* ---------- responsive ---------- */
-  @media (max-width:900px){
-    .today-grid{grid-template-columns:1fr}
-  }
   @media (max-width:720px){
-    .action-grid, .channel-grid{grid-template-columns:1fr}
-    .archive-row{grid-template-columns:minmax(0,1fr) auto; gap:8px 12px}
-    .ar-date{grid-column:1 / -1}
-    .ar-btns{grid-column:2; grid-row:2 / span 2; align-self:center}
+    .action-grid{grid-template-columns:1fr}
   }
   @media (max-width:640px){
     .topbar-inner{padding:9px 16px}
     .brand h1{font-size:17.5px}
-    .wrap{padding:12px 16px 46px}
-    .block{margin-top:22px}
+    .wrap{padding:10px 16px 46px}
+    .block{margin-top:20px}
     .block-head h2{font-size:18.5px}
-    .date-note{margin-left:auto; width:auto}
-    .panel{padding:14px 15px 12px}
+    .dn-date{font-size:21px}
+    .dn-date span{font-size:13.5px}
+    .flow-item{flex-direction:column; gap:8px}
+    .flow-item > .fi-actions{align-self:flex-end}
     .core-text{font-size:16px}
     .action-card{padding:14px 15px 10px}
-    .channel-card{padding:15px 15px 13px}
     .request-card{padding:16px 15px}
-    .ar-btns{flex-direction:column}
+    .picker{
+      left:0; right:0; bottom:0; top:auto; width:100%; max-height:86vh;
+      transform:translateY(102%); border-radius:18px 18px 0 0;
+      border-left:0; border-right:0; border-bottom:0;
+    }
+    .picker.is-on{transform:translateY(0)}
+    .picker-body{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
     .drawer{
       top:auto; left:0; right:0; bottom:0; width:100%; height:min(88vh, 760px);
       border-left:0; border-top:1px solid var(--line); border-radius:18px 18px 0 0;
@@ -432,44 +493,47 @@
     <button class="btn sm" id="retryBtn" type="button">다시 불러오기</button>
   </div>
 
-  <nav class="date-strip" id="dateStrip" aria-label="날짜 선택"></nav>
-
-  <section class="block" id="todayBlock" aria-labelledby="todayTitle">
-    <div class="block-head">
-      <h2 id="todayTitle">오늘의 핵심</h2>
-      <span class="block-meta" id="todayMeta"></span>
+  <!-- 날짜 (가운데 정렬) -->
+  <section class="datenav" id="dateNav" aria-label="날짜 및 다른 날짜 선택">
+    <button class="dn-arrow" id="prevDateBtn" type="button" aria-label="이전 날짜(더 과거)" title="이전 날짜">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="dn-center">
+      <div class="dn-date" id="dateMain">—</div>
+      <div class="dn-sub" id="dateSub"></div>
+      <div class="dn-actions">
+        <button class="dn-pick" id="datePickBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5V6.5M16 3.5V6.5"/></svg>
+          <span>다른 날짜 인사이트 선택</span>
+        </button>
+        <button class="dn-latest" id="latestBtn" type="button" hidden>최신으로</button>
+      </div>
     </div>
-    <div class="today-grid">
-      <article class="panel">
-        <h3 class="panel-title">시장·경쟁 핵심 <span class="count" id="coreCount"></span></h3>
-        <ul id="coreList"></ul>
-      </article>
-      <article class="panel">
-        <h3 class="panel-title">이번 주 체크 <span class="count" id="checkCount"></span></h3>
-        <ul id="checkList"></ul>
-      </article>
-    </div>
-    <div class="sub-head">
-      <h3>바로 적용할 실행</h3>
-      <span class="sub-meta" id="actionCount"></span>
-    </div>
-    <div class="action-grid" id="actionGrid"></div>
+    <button class="dn-arrow" id="nextDateBtn" type="button" aria-label="다음 날짜(최신 쪽)" title="다음 날짜">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
   </section>
 
-  <section class="block" id="channelBlock" aria-labelledby="channelTitle">
+  <!-- 오늘의 인사이트 (핵심 · 채널 · 실행 · 체크 통합) -->
+  <section class="block" id="insightBlock" aria-labelledby="insightTitle">
     <div class="block-head">
-      <h2 id="channelTitle">채널별 인사이트</h2>
-      <span class="block-meta">제미나이 · 뮤즈 원문 정리</span>
+      <h2 id="insightTitle">오늘의 인사이트</h2>
+      <span class="block-meta" id="insightMeta"></span>
+      <span class="spacer"></span>
+      <div class="src-filter" id="srcFilter" role="group" aria-label="채널 필터">
+        <button type="button" data-src-filter="all" class="is-on" aria-pressed="true">전체</button>
+        <button type="button" data-src-filter="gemini" aria-pressed="false">제미나이</button>
+        <button type="button" data-src-filter="muse" aria-pressed="false">뮤즈</button>
+      </div>
     </div>
-    <div class="channel-grid" id="channelGrid"></div>
-  </section>
-
-  <section class="block" id="archiveBlock" aria-labelledby="archiveTitle">
-    <div class="block-head">
-      <h2 id="archiveTitle">날짜별 아카이브</h2>
-      <span class="block-meta" id="archiveMeta"></span>
+    <div class="ch-links" id="chLinks"></div>
+    <div class="hidden-bar" id="hiddenBar" hidden>
+      <span id="hiddenText"></span>
+      <span class="spacer"></span>
+      <button class="lnk" id="hiddenToggleBtn" type="button">숨긴 항목 보기</button>
+      <button class="lnk" id="hiddenUndoAllBtn" type="button">모두 되돌리기</button>
     </div>
-    <div class="archive-list" id="archiveList"></div>
+    <div id="insightFlow" class="flow"></div>
   </section>
 
   <section class="block" id="requestBlock" aria-labelledby="requestTitle">
@@ -507,6 +571,27 @@
   </footer>
 </main>
 
+<!-- 다른 날짜 인사이트 선택 -->
+<div class="picker-scrim" id="pickerScrim"></div>
+<section class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-hidden="true">
+  <div class="picker-head">
+    <div>
+      <h3 id="pickerTitle">다른 날짜 인사이트 선택</h3>
+      <p>저장된 날짜의 백업 데이터를 그대로 엽니다. 정적 파일이라 추가 AI 사용량은 없습니다.</p>
+    </div>
+    <button class="btn sm ghost" id="pickerClose" type="button">닫기</button>
+  </div>
+  <div class="picker-body">
+    <div class="picker-list" id="pickerList"></div>
+    <div class="picker-foot">
+      <label class="btn sm" for="backupFileInput">기기에서 백업 JSON 열기</label>
+      <input type="file" id="backupFileInput" accept=".json,application/json" hidden>
+      <span class="thin">날짜를 고르면 data/archive/날짜.json 백업을 먼저 읽고, 없으면 data/reports.json 의 저장본을 씁니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 원문 드로어 -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
   <div class="drawer-head" id="drawerHead" title="오른쪽 또는 아래로 밀어 닫기">
@@ -527,6 +612,7 @@
 <div id="toasts" aria-live="polite"></div>
 <noscript><p style="padding:20px">이 화면은 자바스크립트가 필요합니다.</p></noscript>
 
+<script src="https://newrangx.github.io/dsync.js?v=1"></script>
 <script>
 (() => {
   'use strict';
@@ -535,13 +621,27 @@
   const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const THEME_KEY = 'newrang-market-insight-theme';
+  const FLAGS_KEY = 'nmi.flags';
+  const SYNC_APP = 'market';
+  const SYNC_KINDS = ['read', 'skip'];
   const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   const SRC_NAME = { gemini: '제미나이', muse: '뮤즈' };
+  const KIND_NAME = { core: '핵심', action: '실행', check: '체크' };
+  const KIND_ORDER = { core: 0, action: 1, check: 2 };
   const REQUEST_TEXT = '지금 뉴랑마켓 인사이트 대시보드에 최신 리포트(제미나이·뮤즈)를 반영해서 새로고침해 줘.';
 
   const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>';
+  const CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const SKIP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>';
 
-  const state = { data: null, date: null, drawer: null };
+  const state = {
+    data: null,
+    date: null,
+    drawer: null,
+    srcFilter: 'all',
+    showHidden: false,
+    flags: {}
+  };
 
   /* ---------- helpers ---------- */
   const fmtDate = (d) => String(d || '').replaceAll('-', '.');
@@ -583,7 +683,6 @@
   /* 다음 자동 반영 시각: 월·수·금 07:30 (Asia/Seoul) */
   function nextRunText() {
     const now = new Date();
-    // KST 기준으로 계산 (브라우저 시간대와 무관하게 +9)
     const kstNow = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
     for (let add = 0; add < 8; add++) {
       const d = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate() + add, 7, 30, 0);
@@ -614,6 +713,65 @@
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
   });
 
+  /* ---------- 읽었음 / 건너뛰기 표시 (localStorage + dsync) ----------
+     항목마다 마지막 조작 시각을 남겨(t) 두 기기 기록을 합친다.
+     읽음·건너뜀은 화면에서 숨겨지고, '숨긴 항목'에서 되돌릴 수 있다. */
+  function loadFlagsFromStore() {
+    try {
+      const v = JSON.parse(localStorage.getItem(FLAGS_KEY) || '{}');
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) { return {}; }
+  }
+  function saveFlags() {
+    try { localStorage.setItem(FLAGS_KEY, JSON.stringify(state.flags)); } catch (e) {}
+  }
+  function flagOn(kind, id) {
+    const m = state.flags[kind];
+    return !!(m && m[id] && m[id].v);
+  }
+  function markOf(id) {
+    return flagOn('read', id) ? 'read' : (flagOn('skip', id) ? 'skip' : '');
+  }
+
+  let sync = null;
+  function pushFlags() {
+    if (sync && sync.status && sync.status() === 'on') sync.put('flags', state.flags);
+  }
+  function setFlagOn(kind, id, on) {
+    if (!state.flags[kind]) state.flags[kind] = {};
+    const t = Date.now();
+    state.flags[kind][id] = { v: on ? 1 : 0, t };
+    const other = kind === 'read' ? 'skip' : 'read';
+    if (on && flagOn(other, id)) {
+      if (!state.flags[other]) state.flags[other] = {};
+      state.flags[other][id] = { v: 0, t };
+    }
+  }
+  function applyRemoteFlags(remote) {
+    if (!remote || typeof remote !== 'object' || !window.DSync) return;
+    const merged = {};
+    let changed = false;
+    SYNC_KINDS.forEach((kind) => {
+      merged[kind] = DSync.mergeFlags(state.flags[kind], remote[kind]);
+      const cur = state.flags[kind] || {};
+      const before = Object.keys(cur).filter((k) => cur[k] && cur[k].v).sort().join('|');
+      const after = Object.keys(merged[kind] || {}).filter((k) => merged[kind][k] && merged[kind][k].v).sort().join('|');
+      if (before !== after) changed = true;
+    });
+    state.flags = merged;
+    saveFlags();
+    if (changed && state.data) renderInsight();
+    if (sync && !DSync.sameJSON(merged, remote)) sync.put('flags', merged);
+  }
+  function initSync() {
+    if (!window.DSync) return;
+    sync = DSync.open(SYNC_APP);
+    sync.on((key, value) => { if (key === 'flags') applyRemoteFlags(value); });
+    sync.start().then((ok) => {
+      if (ok && sync.value('flags') === undefined) sync.put('flags', state.flags);
+    });
+  }
+
   /* ---------- data ---------- */
   async function loadData(bust) {
     $('#errorBox').hidden = true;
@@ -631,175 +789,288 @@
     return state.data.dates.find((d) => d.date === date) || state.data.dates[0];
   }
 
-  /* ---------- render: date strip ---------- */
-  function renderDateStrip() {
-    const { dates } = state.data;
-    const latest = dates[0].date;
-    const chips = dates.map((d) =>
-      `<button class="date-chip${d.date === state.date ? ' is-active' : ''}" type="button" data-date="${esc(d.date)}" aria-pressed="${d.date === state.date}">
-        <b>${esc(fmtShort(d.date))}</b><span class="thin">${esc(d.weekday)}</span>
-      </button>`).join('');
-    const note = dates.length > 1
-      ? `아카이브 ${dates.length}일 · 최신 ${fmtShort(latest)}`
-      : `아카이브 ${dates.length}일`;
-    $('#dateStrip').innerHTML = chips + `<span class="date-note thin">${esc(note)}</span>`;
+  /* 날짜를 고르면 정적 백업 JSON(data/archive/날짜.json)을 먼저 읽어 오고, 없으면 reports.json 저장본을 쓴다. */
+  async function selectDate(date) {
+    if (!state.data || !state.data.dates.some((d) => d.date === date)) return;
+    state.date = date;
+    state.showHidden = false;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const entry = entryFor(date);
+    if (entry && !entry._archiveChecked) {
+      entry._archiveChecked = true;
+      try {
+        const res = await fetch('data/archive/' + encodeURIComponent(date) + '.json', { cache: 'no-store' });
+        if (res.ok) {
+          const a = await res.json();
+          if (a && Array.isArray(a.sources) && a.sources.length) {
+            entry.sources = a.sources;
+            if (a.weekday) entry.weekday = a.weekday;
+            if (state.date === date) renderAll();
+          }
+        }
+      } catch (e) { /* 백업 파일이 없거나 오프라인이면 reports.json 저장본 유지 */ }
+    }
   }
 
-  /* ---------- render: today ---------- */
-  function renderToday(entry) {
-    const sources = entry.sources || [];
-    const names = sources.map((s) => s.name).join(' · ');
-    $('#todayMeta').textContent = `${fmtDate(entry.date)} ${entry.weekday}요일 · ${names}`;
-
-    const core = sources.flatMap((s) => (s.core || []).map((c) => ({ ...c, key: s.key })));
-    $('#coreCount').textContent = `(${core.length})`;
-    $('#coreList').innerHTML = core.map((c) => {
-      const src = c.source
-        ? (c.url
-            ? `<a class="core-source" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)} ↗</a>`
-            : `<span class="core-source plain">${esc(c.source)}</span>`)
-        : '';
-      const extra = [c.date, c.figure].filter(Boolean).join(' · ');
-      return `<li class="core-item">
-        <p class="core-text">${esc(c.text)}</p>
-        <p class="core-meta">${srcChip(c.key)}${src}${extra ? `<span class="thin">${esc(extra)}</span>` : ''}</p>
-      </li>`;
-    }).join('') || '<li class="core-item"><p class="core-text thin">핵심 항목이 없습니다.</p></li>';
-
-    const checks = sources.filter((s) => s.check);
-    $('#checkCount').textContent = `(${checks.length})`;
-    $('#checkList').innerHTML = checks.map((s) => `
-      <li class="check-item">
-        <span class="chk-box" aria-hidden="true"></span>
-        <div>
-          <p class="check-text">${esc(s.check)}</p>
-          <p class="core-meta">${srcChip(s.key)}${s.savedAt ? `<span class="thin">${esc(savedFull(s.savedAt))}</span>` : ''}</p>
-        </div>
-      </li>`).join('') || '<li class="check-item"><p class="check-text thin">체크 항목이 없습니다.</p></li>';
-
-    // 실행 항목: 같은 상품끼리 붙여 놓는다(등장 순서 유지)
-    const acts = sources.flatMap((s) => (s.actions || []).map((a) => ({ ...a, key: s.key, savedAt: s.savedAt })));
-    const productOrder = [];
-    acts.forEach((a) => { if (!productOrder.includes(a.product)) productOrder.push(a.product); });
-    acts.sort((a, b) => productOrder.indexOf(a.product) - productOrder.indexOf(b.product));
-    const nProd = new Set(acts.map((a) => a.product)).size;
-    $('#actionCount').textContent = `${acts.length}건 · ${nProd}개 상품`;
-
-    $('#actionGrid').innerHTML = acts.map((a) => {
-      const how = a.how || '';
-      return `<article class="action-card">
-        <div class="ac-head">
-          <div class="ac-title">
-            <h4>${esc(a.product)}</h4>
-            ${a.meta ? `<span class="ac-price">${esc(a.meta)}</span>` : ''}
-          </div>
-          <div class="ac-src">
-            ${srcChip(a.key)}
-            ${a.savedAt ? `<span class="thin">${esc(savedShort(a.savedAt))}</span>` : ''}
-          </div>
-        </div>
-        <dl class="ac-rows">
-          ${a.what ? `<div class="ac-row"><dt>무엇</dt><dd class="ac-what">${esc(a.what)}</dd></div>` : ''}
-          ${a.basis ? `<div class="ac-row"><dt>근거</dt><dd>${esc(a.basis)}</dd></div>` : ''}
-          ${how ? `<div class="ac-row how"><dt>실행</dt><dd><span class="how-text">${esc(how)}</span><button class="copy-btn" type="button" data-copy="${encodeURIComponent(how)}" aria-label="실행 문구 복사">${COPY_ICON}<span>복사</span></button></dd></div>` : ''}
-        </dl>
-      </article>`;
-    }).join('') || '<p class="thin" style="padding:8px 0">실행 항목이 없습니다.</p>';
-  }
-
-  /* ---------- render: channels ---------- */
-  function channelCard(s, entry) {
-    const coreHtml = (s.core || []).map((c) => {
-      const src = c.source
-        ? (c.url
-            ? `<a class="core-source" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)} ↗</a>`
-            : `<span class="core-source plain">${esc(c.source)}</span>`)
-        : '';
-      const extra = [c.date, c.figure].filter(Boolean).join(' · ');
-      return `<li class="ch-core-item">
-        <p class="ch-core-text">${esc(c.text)}</p>
-        ${(src || extra) ? `<p class="core-meta">${src}${extra ? `<span class="thin">${esc(extra)}</span>` : ''}</p>` : ''}
-      </li>`;
-    }).join('');
-
-    const actHtml = (s.actions || []).map((a) => `
-      <li class="ch-act">
-        <div class="cha-top"><b>${esc(a.productRaw || a.product)}</b><span class="cha-what"> · ${esc(a.what)}</span></div>
-        ${a.basis ? `<p class="cha-how">${esc(a.basis)}</p>` : ''}
-        ${a.how ? `<p class="cha-how">${esc(a.how)}</p>` : ''}
-      </li>`).join('');
-
-    const checkHtml = s.check ? `<p class="ch-check">${esc(s.check)}</p>` : '<p class="thin">체크 항목 없음</p>';
-
-    return `<article class="channel-card">
-      <header class="ch-head">
-        <div class="ch-title"><span class="ch-dot ${esc(s.key)}" aria-hidden="true"></span><h3>${esc(s.name)}</h3></div>
-        <div class="ch-time thin">${s.savedAt ? '저장 ' + esc(savedFull(s.savedAt)) : '저장 시각 미상'}</div>
-      </header>
-      <div class="ch-sec">
-        <h4>시장·경쟁 핵심</h4>
-        <ul>${coreHtml || '<li class="ch-core-item thin">내용 없음</li>'}</ul>
-      </div>
-      <div class="ch-sec">
-        <h4>바로 적용할 실행</h4>
-        <ul>${actHtml || '<li class="ch-act thin">내용 없음</li>'}</ul>
-      </div>
-      <div class="ch-sec">
-        <h4>이번 주 체크</h4>
-        ${checkHtml}
-      </div>
-      <div class="ch-more">
-        <button class="btn ghost full" type="button" data-open-src="${esc(s.key)}" data-date="${esc(entry.date)}">${esc(s.name)} 원문 보기</button>
-      </div>
-    </article>`;
-  }
-
-  function renderChannels(entry) {
-    $('#channelGrid').innerHTML = (entry.sources || []).map((s) => channelCard(s, entry)).join('');
-  }
-
-  /* ---------- render: archive ---------- */
-  function renderArchive() {
-    const { dates } = state.data;
-    $('#archiveMeta').textContent = `${dates.length}일`;
-    $('#archiveList').innerHTML = dates.map((d) => {
-      const nCore = d.sources.reduce((n, s) => n + (s.core || []).length, 0);
-      const nAct = d.sources.reduce((n, s) => n + (s.actions || []).length, 0);
-      const chips = d.sources.map((s) => srcChip(s.key)).join('');
-      const first = (d.sources[0] && d.sources[0].core && d.sources[0].core[0]) ? d.sources[0].core[0].text : '';
-      return `<div class="archive-row${d.date === state.date ? ' is-active' : ''}" data-row-date="${esc(d.date)}">
-        <div class="ar-date"><b>${esc(fmtDate(d.date))}</b><span class="thin">${esc(d.weekday)}</span></div>
-        <div class="ar-mid">
-          <div class="ar-top">${chips}<span class="ar-count thin">핵심 ${nCore} · 실행 ${nAct}</span></div>
-          <p class="ar-sum">${esc(first)}</p>
-        </div>
-        <div class="ar-btns">
-          <button class="btn sm" type="button" data-select-date="${esc(d.date)}">${d.date === state.date ? '보는 중' : '보기'}</button>
-          <button class="btn sm ghost" type="button" data-open-date="${esc(d.date)}">원문</button>
-        </div>
-      </div>`;
-    }).join('');
+  /* ---------- date nav ---------- */
+  function renderDateNav() {
+    const dates = state.data.dates;
+    const idx = dates.findIndex((d) => d.date === state.date);
+    const cur = dates[idx] || dates[0];
+    const isLatest = idx === 0;
+    $('#dateMain').innerHTML = `${esc(fmtDate(cur.date))} <span>${esc(cur.weekday || '')}요일</span>`;
+    const nSrc = (cur.sources || []).length;
+    $('#dateSub').textContent = `${isLatest ? '최신' : '과거 백업'} · 리포트 ${nSrc}건`;
+    $('#prevDateBtn').disabled = idx >= dates.length - 1;
+    $('#nextDateBtn').disabled = idx <= 0;
+    $('#latestBtn').hidden = isLatest;
   }
 
   function renderMeta() {
     const entry = entryFor(state.date);
-    const nSrc = (entry.sources || []).length;
-    const isLatest = state.data.dates[0].date === entry.date;
-    $('#topMeta').textContent = `${isLatest ? '최신 ' : ''}${fmtDate(entry.date)} (${entry.weekday}) · 리포트 ${nSrc}건`;
-    document.title = `${isLatest ? '' : fmtShort(entry.date) + ' · '}뉴랑마켓 인사이트`;
     const updated = savedFull(state.data.updatedAt || '');
+    $('#topMeta').textContent = updated ? `데이터 갱신 ${updated}` : '뉴랑마켓 시장 인사이트';
     $('#updatedAt').textContent = updated ? `데이터 갱신 ${updated}` : '';
     $('#footUpdated').textContent = updated ? `데이터 갱신 ${updated}` : '';
-    $('#nextRun').textContent = nextRunText() ? `다음 자동 반영 ${nextRunText()}` : '';
+    const nr = nextRunText();
+    $('#nextRun').textContent = nr ? `다음 자동 반영 ${nr}` : '';
+    const isLatest = state.data.dates[0].date === entry.date;
+    document.title = `${isLatest ? '' : fmtShort(entry.date) + ' · '}뉴랑마켓 인사이트`;
+  }
+
+  /* ---------- unified insight flow ---------- */
+  function collectItems(entry, filter) {
+    const items = [];
+    (entry.sources || []).forEach((s) => {
+      if (filter && filter !== 'all' && s.key !== filter) return;
+      (s.core || []).forEach((c, i) => items.push({
+        id: `${entry.date}:core:${s.key}:${i}`, kind: 'core', key: s.key, savedAt: s.savedAt,
+        text: c.text, source: c.source, url: c.url, date: c.date, figure: c.figure
+      }));
+      (s.actions || []).forEach((a, i) => items.push({
+        id: `${entry.date}:act:${s.key}:${i}`, kind: 'action', key: s.key, savedAt: s.savedAt,
+        productRaw: a.productRaw, product: a.product, meta: a.meta, what: a.what, basis: a.basis, how: a.how
+      }));
+      if (s.check) items.push({
+        id: `${entry.date}:check:${s.key}`, kind: 'check', key: s.key, savedAt: s.savedAt, text: s.check
+      });
+    });
+    return items;
+  }
+
+  function markButtons(id) {
+    return `<div class="fi-actions">
+      <button class="act-btn" type="button" data-mark="read" data-id="${esc(id)}">${CHECK_ICON}<span>읽었음</span></button>
+      <button class="act-btn" type="button" data-mark="skip" data-id="${esc(id)}">${SKIP_ICON}<span>건너뛰기</span></button>
+    </div>`;
+  }
+
+  function coreItemHtml(it) {
+    const src = it.source
+      ? (it.url
+          ? `<a class="core-source" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source)} ↗</a>`
+          : `<span class="core-source plain">${esc(it.source)}</span>`)
+      : '';
+    const extra = [it.date, it.figure].filter(Boolean).join(' · ');
+    return `<li class="flow-item core-item">
+      <div class="fi-main">
+        <p class="core-text">${esc(it.text)}</p>
+        <p class="core-meta">${srcChip(it.key)}${src}${extra ? `<span class="thin">${esc(extra)}</span>` : ''}</p>
+      </div>
+      ${markButtons(it.id)}
+    </li>`;
+  }
+
+  function checkItemHtml(it) {
+    return `<li class="flow-item check-item">
+      <div class="fi-main check-main">
+        <span class="chk-box" aria-hidden="true"></span>
+        <div>
+          <p class="check-text">${esc(it.text)}</p>
+          <p class="core-meta">${srcChip(it.key)}${it.savedAt ? `<span class="thin">${esc(savedFull(it.savedAt))}</span>` : ''}</p>
+        </div>
+      </div>
+      ${markButtons(it.id)}
+    </li>`;
+  }
+
+  function actionCardHtml(a) {
+    const how = a.how || '';
+    return `<article class="action-card">
+      <div class="ac-head">
+        <div class="ac-title">
+          <h4>${esc(a.product)}</h4>
+          ${a.meta ? `<span class="ac-price">${esc(a.meta)}</span>` : ''}
+        </div>
+        <div class="ac-src">
+          ${srcChip(a.key)}
+          ${a.savedAt ? `<span class="thin">${esc(savedShort(a.savedAt))}</span>` : ''}
+        </div>
+      </div>
+      <dl class="ac-rows">
+        ${a.what ? `<div class="ac-row"><dt>무엇</dt><dd class="ac-what">${esc(a.what)}</dd></div>` : ''}
+        ${a.basis ? `<div class="ac-row"><dt>근거</dt><dd>${esc(a.basis)}</dd></div>` : ''}
+        ${how ? `<div class="ac-row how"><dt>실행</dt><dd><span class="how-text">${esc(how)}</span><button class="copy-btn" type="button" data-copy="${encodeURIComponent(how)}" aria-label="실행 문구 복사">${COPY_ICON}<span>복사</span></button></dd></div>` : ''}
+      </dl>
+      ${markButtons(a.id)}
+    </article>`;
+  }
+
+  function hiddenItemHtml(it) {
+    const m = markOf(it.id);
+    const title = it.kind === 'action' ? [it.product, it.what].filter(Boolean).join(' · ') : it.text;
+    return `<li class="flow-item hidden-item">
+      <div class="fi-main">
+        <p class="hidden-meta"><span class="kind-tag">${KIND_NAME[it.kind]}</span>${srcChip(it.key)}<span class="state-tag">${m === 'read' ? '읽음' : '건너뜀'}</span></p>
+        <p class="hidden-text">${esc(title)}</p>
+      </div>
+      <div class="fi-actions"><button class="act-btn" type="button" data-restore="${esc(it.id)}">되돌리기</button></div>
+    </li>`;
+  }
+
+  function renderInsight() {
+    if (!state.data) return;
+    const entry = entryFor(state.date);
+    const sources = entry.sources || [];
+    const keys = new Set(sources.map((s) => s.key));
+    if (state.srcFilter !== 'all' && !keys.has(state.srcFilter)) state.srcFilter = 'all';
+
+    document.querySelectorAll('#srcFilter [data-src-filter]').forEach((b) => {
+      const v = b.dataset.srcFilter;
+      b.disabled = v !== 'all' && !keys.has(v);
+      b.classList.toggle('is-on', v === state.srcFilter);
+      b.setAttribute('aria-pressed', v === state.srcFilter ? 'true' : 'false');
+    });
+
+    const all = collectItems(entry, state.srcFilter);
+    const shown = all.filter((it) => !markOf(it.id));
+    const hidden = all.filter((it) => !!markOf(it.id))
+      .sort((a, b) => (KIND_ORDER[a.kind] - KIND_ORDER[b.kind]) || String(a.id).localeCompare(String(b.id)));
+    const core = shown.filter((it) => it.kind === 'core');
+    const acts = shown.filter((it) => it.kind === 'action');
+    const checks = shown.filter((it) => it.kind === 'check');
+    const readN = hidden.filter((it) => markOf(it.id) === 'read').length;
+    const skipN = hidden.length - readN;
+
+    const names = sources.map((s) => s.name).join(' · ');
+    $('#insightMeta').textContent = `${fmtDate(entry.date)} ${entry.weekday || ''}요일 · ${names} · 남은 ${shown.length}건`;
+
+    $('#chLinks').innerHTML = sources.map((s) => `<button class="ch-link" type="button" data-open-src="${esc(s.key)}" data-date="${esc(entry.date)}">${srcChip(s.key)}<span class="thin">${s.savedAt ? '저장 ' + esc(savedFull(s.savedAt)) : '저장 시각 미상'}</span><span class="ch-go">원문 보기</span></button>`).join('');
+
+    const bar = $('#hiddenBar');
+    if (!hidden.length) {
+      bar.hidden = true;
+      state.showHidden = false;
+    } else {
+      bar.hidden = false;
+      $('#hiddenText').textContent = `숨긴 항목 ${hidden.length}개 · 읽음 ${readN} · 건너뜀 ${skipN}`;
+      $('#hiddenToggleBtn').textContent = state.showHidden ? '숨긴 항목 접기' : '숨긴 항목 보기';
+      $('#hiddenUndoAllBtn').hidden = false;
+    }
+
+    const order = [];
+    acts.forEach((a) => { if (!order.includes(a.product)) order.push(a.product); });
+    const sortedActs = acts.slice().sort((a, b) => order.indexOf(a.product) - order.indexOf(b.product));
+    const nProd = new Set(acts.map((a) => a.product)).size;
+
+    const parts = [];
+    parts.push(`<section class="flow-sec" aria-label="시장·경쟁 핵심">
+      <div class="flow-head"><h3>시장·경쟁 핵심</h3><span class="count">(${core.length})</span></div>
+      <ul class="flow-list">${core.length ? core.map(coreItemHtml).join('') : '<li class="flow-empty thin">표시할 항목이 없습니다.</li>'}</ul>
+    </section>`);
+    parts.push(`<section class="flow-sec" aria-label="바로 적용할 실행">
+      <div class="flow-head"><h3>바로 적용할 실행</h3><span class="count">(${acts.length})</span><span class="flow-meta">${acts.length}건 · ${nProd}개 상품</span></div>
+      <div class="action-grid">${sortedActs.length ? sortedActs.map(actionCardHtml).join('') : '<p class="flow-empty thin">표시할 항목이 없습니다.</p>'}</div>
+    </section>`);
+    parts.push(`<section class="flow-sec" aria-label="이번 주 체크">
+      <div class="flow-head"><h3>이번 주 체크</h3><span class="count">(${checks.length})</span></div>
+      <ul class="flow-list">${checks.length ? checks.map(checkItemHtml).join('') : '<li class="flow-empty thin">표시할 항목이 없습니다.</li>'}</ul>
+    </section>`);
+    if (state.showHidden && hidden.length) {
+      parts.push(`<section class="flow-sec hidden-sec" aria-label="숨긴 항목">
+        <div class="flow-head"><h3>숨긴 항목</h3><span class="count">(${hidden.length})</span></div>
+        <ul class="flow-list">${hidden.map(hiddenItemHtml).join('')}</ul>
+      </section>`);
+    }
+    $('#insightFlow').innerHTML = parts.join('');
+  }
+
+  function markItem(id, kind) {
+    if (kind !== 'read' && kind !== 'skip') return;
+    setFlagOn(kind, id, true);
+    saveFlags();
+    pushFlags();
+    renderInsight();
+    toast(kind === 'read' ? '읽었음으로 표시해 숨겼습니다. 숨긴 항목에서 되돌릴 수 있습니다.' : '건너뛰어 숨겼습니다. 숨긴 항목에서 되돌릴 수 있습니다.');
+  }
+
+  function restoreItem(id) {
+    const t = Date.now();
+    ['read', 'skip'].forEach((k) => {
+      if (flagOn(k, id)) {
+        if (!state.flags[k]) state.flags[k] = {};
+        state.flags[k][id] = { v: 0, t };
+      }
+    });
+    saveFlags();
+    pushFlags();
+    renderInsight();
+    toast('항목을 되돌렸습니다.');
   }
 
   function renderAll() {
-    renderDateStrip();
+    renderDateNav();
     renderMeta();
-    const entry = entryFor(state.date);
-    renderToday(entry);
-    renderChannels(entry);
-    renderArchive();
+    renderInsight();
+  }
+
+  /* ---------- picker ---------- */
+  function renderPicker() {
+    const dates = state.data.dates;
+    $('#pickerList').innerHTML = dates.map((d, i) => {
+      const nCore = (d.sources || []).reduce((n, s) => n + (s.core || []).length, 0);
+      const nAct = (d.sources || []).reduce((n, s) => n + (s.actions || []).length, 0);
+      const nChk = (d.sources || []).filter((s) => s.check).length;
+      const chips = (d.sources || []).map((s) => srcChip(s.key)).join('');
+      const first = (d.sources[0] && d.sources[0].core && d.sources[0].core[0]) ? d.sources[0].core[0].text : '';
+      return `<button class="pick-row${d.date === state.date ? ' is-active' : ''}" type="button" data-pick-date="${esc(d.date)}" aria-pressed="${d.date === state.date}">
+        <div class="pick-date">
+          <b>${esc(fmtDate(d.date))}</b><span class="thin">${esc(d.weekday || '')}요일</span>
+          ${i === 0 ? '<span class="pick-new">최신</span>' : ''}
+          ${d._imported ? '<span class="pick-new">불러온 백업</span>' : ''}
+        </div>
+        <div class="pick-meta">${chips}<span class="thin">핵심 ${nCore} · 실행 ${nAct} · 체크 ${nChk}</span></div>
+        <p class="pick-sum">${esc(first)}</p>
+      </button>`;
+    }).join('');
+  }
+  function openPicker() {
+    renderPicker();
+    $('#pickerScrim').classList.add('is-on');
+    $('#picker').classList.add('is-on');
+    $('#picker').setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    $('#pickerClose').focus();
+  }
+  function closePicker() {
+    $('#pickerScrim').classList.remove('is-on');
+    $('#picker').classList.remove('is-on');
+    $('#picker').setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+  }
+
+  function normalizeBackup(json) {
+    if (json && Array.isArray(json.dates)) {
+      return json.dates
+        .filter((d) => d && d.date && Array.isArray(d.sources) && d.sources.length)
+        .map((d) => ({ date: d.date, weekday: d.weekday || WEEKDAYS[new Date(d.date + 'T00:00:00').getDay()] || '', sources: d.sources, _imported: true }));
+    }
+    if (json && json.date && Array.isArray(json.sources) && json.sources.length) {
+      const wd = json.weekday || WEEKDAYS[new Date(json.date + 'T00:00:00').getDay()] || '';
+      return [{ date: json.date, weekday: wd, sources: json.sources, _imported: true }];
+    }
+    return [];
   }
 
   /* ---------- drawer ---------- */
@@ -832,7 +1103,7 @@
     const src = (entry.sources || []).find((s) => s.key === key) || entry.sources[0];
     if (!src) return;
     state.drawer = { date: entry.date, key: src.key };
-    $('#drawerTitle').textContent = `${fmtDate(entry.date)} ${entry.weekday} · ${src.name} 원문`;
+    $('#drawerTitle').textContent = `${fmtDate(entry.date)} ${entry.weekday || ''} · ${src.name} 원문`;
     $('#drawerSub').textContent = [
       src.savedAt ? `저장 ${savedFull(src.savedAt)}` : '',
       src.fileName || ''
@@ -913,41 +1184,117 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-date],[data-select-date],[data-open-src],[data-open-date],[data-copy],[data-drawer-src]');
-    if (!t) return;
+    const markBtn = e.target.closest('[data-mark]');
+    if (markBtn) { markItem(markBtn.dataset.id, markBtn.dataset.mark); return; }
 
-    if (t.matches('.date-chip,[data-select-date]')) {
-      const d = t.dataset.date || t.dataset.selectDate;
-      if (d && d !== state.date) {
-        state.date = d;
-        renderAll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    const restoreBtn = e.target.closest('[data-restore]');
+    if (restoreBtn) { restoreItem(restoreBtn.dataset.restore); return; }
+
+    const filterBtn = e.target.closest('#srcFilter [data-src-filter]');
+    if (filterBtn) {
+      if (filterBtn.disabled) return;
+      state.srcFilter = filterBtn.dataset.srcFilter;
+      state.showHidden = false;
+      renderInsight();
       return;
     }
-    if (t.dataset.openSrc) {
-      openDrawer(t.dataset.date || state.date, t.dataset.openSrc);
-      return;
-    }
-    if (t.dataset.openDate) {
-      const entry = entryFor(t.dataset.openDate);
-      openDrawer(entry.date, entry.sources[0] ? entry.sources[0].key : 'gemini');
-      return;
-    }
-    if (t.dataset.drawerSrc && state.drawer) {
+
+    const pickRow = e.target.closest('[data-pick-date]');
+    if (pickRow) { closePicker(); selectDate(pickRow.dataset.pickDate); return; }
+
+    const openSrc = e.target.closest('[data-open-src]');
+    if (openSrc) { openDrawer(openSrc.dataset.date || state.date, openSrc.dataset.openSrc); return; }
+
+    const drawerSrc = e.target.closest('[data-drawer-src]');
+    if (drawerSrc && state.drawer) {
       const entry = entryFor(state.drawer.date);
-      renderDrawerContent(entry, t.dataset.drawerSrc);
+      renderDrawerContent(entry, drawerSrc.dataset.drawerSrc);
       return;
     }
-    if (t.hasAttribute('data-copy')) {
-      copyText(decodeURIComponent(t.dataset.copy || ''), t.closest('.ac-row') ? '실행 문구를 복사했습니다.' : '복사했습니다.');
+
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      copyText(decodeURIComponent(copyBtn.dataset.copy || ''), copyBtn.closest('.ac-row') ? '실행 문구를 복사했습니다.' : '복사했습니다.');
       return;
     }
   });
 
+  $('#prevDateBtn').addEventListener('click', () => {
+    const dates = state.data ? state.data.dates : [];
+    const i = dates.findIndex((d) => d.date === state.date);
+    if (i >= 0 && i + 1 < dates.length) selectDate(dates[i + 1].date);
+  });
+  $('#nextDateBtn').addEventListener('click', () => {
+    const dates = state.data ? state.data.dates : [];
+    const i = dates.findIndex((d) => d.date === state.date);
+    if (i > 0) selectDate(dates[i - 1].date);
+  });
+  $('#latestBtn').addEventListener('click', () => {
+    if (state.data && state.data.dates[0]) selectDate(state.data.dates[0].date);
+  });
+  $('#datePickBtn').addEventListener('click', openPicker);
+  $('#pickerClose').addEventListener('click', closePicker);
+  $('#pickerScrim').addEventListener('click', closePicker);
+  $('#pickerList').addEventListener('click', (e) => {
+    const row = e.target.closest('[data-pick-date]');
+    if (row) { closePicker(); selectDate(row.dataset.pickDate); }
+  });
+
+  $('#backupFileInput').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const json = JSON.parse(await file.text());
+      const entries = normalizeBackup(json);
+      if (!entries.length) throw new Error('날짜·리포트 데이터를 찾지 못했습니다.');
+      entries.forEach((en) => {
+        const idx = state.data.dates.findIndex((d) => d.date === en.date);
+        if (idx >= 0) state.data.dates[idx] = en;
+        else state.data.dates.push(en);
+      });
+      state.data.dates.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      closePicker();
+      await selectDate(entries[0].date);
+      toast(`백업에서 ${entries[0].date} 데이터를 불러왔습니다.`);
+    } catch (err) {
+      toast('백업 JSON을 읽지 못했습니다: ' + (err && err.message ? err.message : '형식 오류'));
+    }
+    e.target.value = '';
+  });
+
+  $('#hiddenToggleBtn').addEventListener('click', () => {
+    state.showHidden = !state.showHidden;
+    renderInsight();
+  });
+  $('#hiddenUndoAllBtn').addEventListener('click', () => {
+    const entry = entryFor(state.date);
+    const all = collectItems(entry, state.srcFilter);
+    const t = Date.now();
+    let n = 0;
+    all.forEach((it) => {
+      ['read', 'skip'].forEach((k) => {
+        if (flagOn(k, it.id)) {
+          if (!state.flags[k]) state.flags[k] = {};
+          state.flags[k][it.id] = { v: 0, t };
+          n++;
+        }
+      });
+    });
+    if (!n) return;
+    saveFlags();
+    pushFlags();
+    state.showHidden = false;
+    renderInsight();
+    toast('숨긴 항목을 모두 되돌렸습니다.');
+  });
+
   $('#scrim').addEventListener('click', closeDrawer);
   $('#drawerClose').addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.drawer) closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (state.drawer) closeDrawer();
+    else if ($('#picker').classList.contains('is-on')) closePicker();
+  });
 
   async function refresh(bust) {
     try {
@@ -962,7 +1309,9 @@
   $('#retryBtn').addEventListener('click', () => refresh(true));
   $('#requestCopyBtn').addEventListener('click', () => copyText(REQUEST_TEXT, '요청 문구를 복사했습니다. 피클에게 보내면 됩니다.'));
 
-  refresh(false);
+  /* ---------- init ---------- */
+  state.flags = loadFlagsFromStore();
+  refresh(false).then(() => initSync());
 })();
 </script>
 </body>

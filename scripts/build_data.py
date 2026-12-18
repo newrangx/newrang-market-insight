@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPORTS_DIR = ROOT / "reports"
 SOURCES_FILE = REPORTS_DIR / "sources.json"
 OUT_FILE = ROOT / "data" / "reports.json"
+ARCHIVE_DIR = ROOT / "data" / "archive"
 KST = timezone(timedelta(hours=9))
 
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
@@ -350,11 +351,25 @@ def main() -> int:
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    # 날짜별 백업 JSON — 대시보드의 '다른 날짜 인사이트 선택'이 정적으로 읽는 파일.
+    ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    for d in dates_out:
+        archive = {
+            "date": d["date"],
+            "weekday": d["weekday"],
+            "updatedAt": out["updatedAt"],
+            "sources": d["sources"],
+        }
+        (ARCHIVE_DIR / f"{d['date']}.json").write_text(
+            json.dumps(archive, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
     n_dates = len(dates_out)
     n_src = sum(len(d["sources"]) for d in dates_out)
     n_core = sum(len(s["core"]) for d in dates_out for s in d["sources"])
     n_act = sum(len(s["actions"]) for d in dates_out for s in d["sources"])
     print(f"저장: {OUT_FILE.relative_to(ROOT)} · 날짜 {n_dates}일 · 리포트 {n_src}건 · 핵심 {n_core}줄 · 실행 {n_act}건")
+    print(f"날짜별 백업: {ARCHIVE_DIR.relative_to(ROOT)}/YYYY-MM-DD.json · {n_dates}개")
     return 0
 
 
