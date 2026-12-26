@@ -53,19 +53,107 @@ def clean_text(text: str) -> str:
     return text.strip()
 
 
+# 내부 단가(원가) 숫자는 고객용 대시보드에 노출하지 않는다. (예: '원가 300원·', ', 원가 500원')
+COST_STRIP_PATTERNS = [
+    re.compile(r"원가\s*\d[\d,]*\s*원\s*[·,]\s*"),
+    re.compile(r"\s*[·,]\s*원가\s*\d[\d,]*\s*원"),
+    re.compile(r"원가\s*\d[\d,]*\s*원"),
+]
+
+
+def strip_internal_cost(text: str) -> str:
+    out = text if text is not None else ""
+    for pat in COST_STRIP_PATTERNS:
+        out = pat.sub("", out)
+    return out
+
+
+def strip_cost_report(rep: dict) -> dict:
+    """파싱 결과의 모든 표시 문자열과 원문에서 내부 '원가 N원' 표기를 뺀다."""
+    for c in rep.get("core", []):
+        for k in ("text", "source", "date", "figure"):
+            c[k] = strip_internal_cost(c.get(k, ""))
+    for a in rep.get("actions", []):
+        for k in ("productRaw", "product", "meta", "what", "basis", "how"):
+            a[k] = strip_internal_cost(a.get(k, ""))
+    rep["check"] = strip_internal_cost(rep.get("check", ""))
+    rep["raw"] = strip_internal_cost(rep.get("raw", ""))
+    return rep
+
+
+# 두 AI 리포트의 섹션 제목은 형식이 바뀌어도 같은 일을 가리킨다.
+#   기존(제미나이·구 뮤즈): 1) 시장·경쟁 핵심 / 2) 바로 적용할 실행 / 3) 이번 주 체크
+#   새 형식(뮤즈 2026-12-21~): ① 시장 핵심 / ② 이번 주 체크 / ③ 바로 실행할 액션
+SECTION_RULES = [
+    ("check", ("체크",)),
+    ("actions", ("실행", "액션")),
+    ("core", ("시장", "핵심", "경쟁")),
+]
+HEADING_RE = re.compile(r"^\s*(?:([1-4])\)|([①-④]))\s*(.*)$")
+
+
+def classify_heading(label: str) -> str | None:
+    for key, words in SECTION_RULES:
+        if any(w in label for w in words):
+            return key
+    return None
+
+
 def split_sections(text: str) -> dict[str, str]:
-    """`1) …`, `2) …`, `3) …` 번호 제목으로 본문을 나눈다."""
+    """`1) …` / `① …` 뒤 번호가 달라도 제목 의미로 본문을 나눈다."""
     sections: dict[str, list[str]] = {}
     cur = None
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        m = re.match(r"^([1-4])\)\s*(.*)$", line)
+        m = HEADING_RE.match(line)
         if m:
-            cur = m.group(1)
-            sections[cur] = [m.group(2).strip()] if m.group(2).strip() else []
-        elif cur is not None:
+            label = m.group(3).strip()
+            key = classify_heading(label)
+            if key:
+                cur = key
+                # 제목 줄 끝에 붙은 `[상품명 · 가격 / 리뷰 N]` 은 첫 실행 항목으로 이어 붙인다.
+                br = re.search(r"(\[[^\[\]]+\].*)$", label)
+                sections[cur] = [br.group(1).strip()] if br else []
+                continue
+        if cur is not None:
             sections[cur].append(raw_line.rstrip())
     return {k: "\n".join(v).strip() for k, v in sections.items()}
+
+
+def parse_core_source_tail(line: str) -> dict | None:
+    """새 형식: `본문 (출처: [출처명, 날짜, 비고](url); 계산 메모)` 를 나눈다."""
+    m = re.match(r"^(.*?)\s*\((출처\s*[:：]\s*.*)\)\s*\.?\s*$", line)
+    if not m:
+        return None
+    text = m.group(1).strip()
+    inner = re.sub(r"^출처\s*[:：]\s*", "", m.group(2)).strip()
+    item = {"text": text, "source": "", "url": "", "date": "", "figure": ""}
+
+    link = re.search(r"\[([^\]]+)\]\(([^)]+)\)", inner)
+    if link:
+        label = link.group(1).strip()
+        item["url"] = link.group(2).strip()
+        before = inner[: link.start()].strip(" ;·,")
+        after = inner[link.end() :].strip(" ;·,")
+        parts = [p.strip() for p in label.split(",") if p.strip()]
+        item["source"] = parts[0] if parts else ""
+        if len(parts) > 1 and re.match(r"^\d{4}[.\-/]\d", parts[1]):
+            item["date"] = parts[1]
+            rest = parts[2:]
+        else:
+            rest = parts[1:]
+        extras = [", ".join(rest) if rest else "", after, before]
+        item["figure"] = " · ".join(x for x in extras if x)
+        return item
+
+    # 링크 없는 출처 표기: `출처: 2026-12-18 수신 메일 및 처리 기록` · `출처: 한성 제공값`
+    dm = re.match(r"^(\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2})\s+(.+)$", inner)
+    if dm:
+        item["date"] = dm.group(1)
+        item["source"] = dm.group(2).strip()
+    else:
+        item["source"] = inner
+    return item
 
 
 def parse_core(block: str) -> list[dict]:
@@ -80,6 +168,12 @@ def parse_core(block: str) -> list[dict]:
             continue
 
         item = {"text": line, "source": "", "url": "", "date": "", "figure": ""}
+
+        # 새 뮤즈 형식: 본문 (출처: [출처명, 날짜, …](url); 메모)
+        tail = parse_core_source_tail(line)
+        if tail:
+            items.append(tail)
+            continue
 
         # 제미나이: 본문 ([출처명](url), 날짜, 수치)
         m = re.match(r"^(.*?)\s*\(\[([^\]]+)\]\(([^)]+)\)\s*,\s*([^,]+)\s*,\s*(.+?)\)\s*\.?$", line)
@@ -231,6 +325,41 @@ def parse_actions_muse(block: str) -> list[dict]:
     return [a for a in actions if a["what"] or a["basis"] or a["how"]]
 
 
+def parse_actions_plain(block: str) -> list[dict]:
+    """새 뮤즈 형식: `③ 바로 실행할 액션` 아래 줄별 문장 (상품 괄호 없음).
+
+    문장에 처음 나오는 상품 키워드로 상품명을 묶고, 줄 전체를 실행 문구로 넣는다.
+    상품 키워드가 없으면 `공통` 으로 둔다.
+    """
+    actions: list[dict] = []
+    for raw_line in block.splitlines():
+        line = re.sub(r"^[-*•]\s*", "", raw_line).strip()
+        if not line:
+            continue
+        # 첫 줄이 제목만 남은 경우는 건너뛴다.
+        if not actions and len(line) <= 12 and ("액션" in line or "실행" in line):
+            continue
+        best = None
+        for keys, target in PRODUCT_RULES:
+            for k in keys:
+                pos = line.find(k)
+                if pos >= 0 and (best is None or pos < best[0]):
+                    best = (pos, k, target)
+        name = best[1] if best else "공통"
+        canon = best[2] if best else "공통"
+        actions.append(
+            {
+                "productRaw": name,
+                "product": canon,
+                "meta": "",
+                "what": "",
+                "basis": "",
+                "how": line,
+            }
+        )
+    return actions
+
+
 def parse_check(block: str) -> str:
     lines = []
     for i, raw_line in enumerate(block.splitlines()):
@@ -247,36 +376,35 @@ def parse_report(path: Path, kind: str, meta: dict) -> dict:
     text = clean_text(path.read_text(encoding="utf-8"))
     sections = split_sections(text)
 
-    core_block = sections.get("1", "")
+    core_block = sections.get("core", "")
     core_lines = core_block.splitlines()
-    # `1) 시장·경쟁 핵심` 제목이 첫 줄에 붙어 있으면 본문에서 뺀다.
+    # 구 형식에서 제목 줄이 본문에 남아 있으면 첫 줄을 뺀다.
     if core_lines and not core_lines[0].lstrip().startswith(("-", "*", "•")):
         core_block = "\n".join(core_lines[1:])
     core = parse_core(core_block)
 
-    action_block = sections.get("2", "")
+    action_block = sections.get("actions", "")
     # 첫 줄의 '바로 적용할 실행' 제목은 제거(제미나이 형식은 제목 뒤에 [상품] 이 붙는다).
     action_lines = action_block.splitlines()
     if action_lines:
-        action_lines[0] = re.sub(r"^바로\s*적용할\s*실행\s*", "", action_lines[0]).strip()
+        action_lines[0] = re.sub(r"^바로\s*(?:적용할\s*)?(?:실행|액션)\s*", "", action_lines[0]).strip()
         action_block = "\n".join(action_lines)
-    if kind == "muse" or re.search(r"(^|\n)\s*[-*]\s*\[", action_block):
-        actions = parse_actions_muse(action_block)
-        if not actions:
-            actions = parse_actions_gemini(action_block)
+    has_bracket = action_block.lstrip().startswith("[") or bool(re.search(r"(^|\n)\s*[-*]\s*\[", action_block))
+    if has_bracket and kind == "muse":
+        actions = parse_actions_muse(action_block) or parse_actions_gemini(action_block)
+    elif has_bracket:
+        actions = parse_actions_gemini(action_block) or parse_actions_muse(action_block)
     else:
-        actions = parse_actions_gemini(action_block)
-        if not actions:
-            actions = parse_actions_muse(action_block)
+        actions = parse_actions_muse(action_block) or parse_actions_gemini(action_block) or parse_actions_plain(action_block)
 
-    check = parse_check(sections.get("3", ""))
+    check = parse_check(sections.get("check", ""))
 
     if not core:
         raise ValueError(f"{path.name}: '시장·경쟁 핵심'을 찾지 못했습니다.")
     if not actions:
         raise ValueError(f"{path.name}: '바로 적용할 실행'을 찾지 못했습니다.")
 
-    return {
+    rep = {
         "kind": kind,
         "fileName": path.name,
         "fileId": meta.get("fileId", ""),
@@ -287,6 +415,7 @@ def parse_report(path: Path, kind: str, meta: dict) -> dict:
         "check": check,
         "raw": text,
     }
+    return strip_cost_report(rep)
 
 
 def main() -> int:
