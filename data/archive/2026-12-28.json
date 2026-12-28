@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "weekday": "월",
-  "updatedAt": "2026-12-28T10:16:31+09:00",
+  "updatedAt": "2026-12-28T21:46:40+09:00",
   "sources": [
     {
       "fileName": "2026-12-28_제미나이_뉴랑마켓.md",
@@ -77,22 +77,22 @@
         },
         {
           "text": "스마트스토어 일반 상품 발송기한은 결제완료일부터 3영업일이다. 12-27 결제완료면 12-30, 12-28 결제완료면 12-31이 기한으로 계산되며, 오늘출발·N판매자배송 여부와 실제 주문 화면 기한은 미확인이다.",
-          "source": "클래스허브, 2026-12-06 발행·공식 도움말 2026-12-07 확인 인용, https://www.classhub.ai/community/224506719849",
-          "url": "",
+          "source": "클래스허브, 2026-12-06 발행·공식 도움말 2026-12-07 확인 인용",
+          "url": "https://www.classhub.ai/community/224506719849",
           "date": "",
           "figure": ""
         },
         {
           "text": "졸업 수요는 이미 시작됐다. 강동구 초·중·고 59곳 표본에서는 2027-01-07과 01-08에 각 7곳, 02-04에 16곳의 졸업식이 몰려 있다.",
-          "source": "플라워블루헨 강동구 졸업식 일정, 2026-12-28 확인, http://bluhen.kr/blog/gangdong-graduation-dates",
-          "url": "",
+          "source": "플라워블루헨 강동구 졸업식 일정, 2026-12-28 확인",
+          "url": "http://bluhen.kr/blog/gangdong-graduation-dates",
           "date": "",
           "figure": ""
         },
         {
           "text": "뉴랑마켓 비즈채널은 2026-12-24 검색광고 검토를 통과했다. 쇼핑검색광고는 키워드를 직접 넣지 않고 상품 정보로 검색어가 매칭되며, 2026-11-26부터 품질지수 대신 클릭 기대지수를 본다. 실제 캠페인 가동·노출·클릭·비용은 미확인이다.",
-          "source": "휴대폰 알림 기록; Docca, 2026-12-09, https://usedocca.com/blog/naver-shopping-search-ads-setup",
-          "url": "",
+          "source": "휴대폰 알림 기록; Docca, 2026-12-09",
+          "url": "https://usedocca.com/blog/naver-shopping-search-ads-setup",
           "date": "2026-12-24",
           "figure": ""
         }

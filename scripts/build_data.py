@@ -148,6 +148,13 @@ def parse_core_source_tail(line: str) -> dict | None:
         item["figure"] = " · ".join(x for x in extras if x)
         return item
 
+    # 링크 문법([이름](url)) 없이 출처 문장 안에 URL만 적힌 경우(뮤즈 2026-12-28 형식):
+    #   `클래스허브, 2026-12-06 발행·공식 도움말 확인, https://...` → url을 꺼내고 나머지를 출처로 둔다.
+    plain_url = re.search(r"https?://[^\s)\]\"']+", inner)
+    if plain_url:
+        item["url"] = plain_url.group(0).rstrip(".,;")
+        inner = inner[: plain_url.start()].strip(" ,;·")
+
     # 링크 없는 출처 표기: `출처: 2026-12-18 수신 메일 및 처리 기록` · `출처: 한성 제공값`
     dm = re.match(r"^(\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2})\s+(.+)$", inner)
     if dm:
@@ -476,7 +483,7 @@ def main() -> int:
     out = {
         "updatedAt": now,
         "sourceFolder": "20 AI 에이전트 > 02 리포트·리서치 (15FCi6YTwheZYTuQASf8ziLlezopkWZUc)",
-        "schedule": "제미나이 월·수·금 07:00 · 뮤즈 매일 07:00 저장 → 월·수·금 07:30 취합",
+        "schedule": "제미나이 월·수·금 07:00 · 뮤즈 매일 07:00 저장 → 월·수·금 09:00 아침 정기 묶음",
         "dates": dates_out,
     }
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
