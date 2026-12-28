@@ -45,7 +45,7 @@ def clean_text(text: str) -> str:
     """구글 문서 내려받기에서 생기는 이스케이프와 저장용 꼬리말을 정리한다."""
     text = text.replace("\u00a0", " ").replace("\r\n", "\n").replace("\r", "\n")
     # \[ \] \! \_ \~ \> \< \" 등 구글 Docs 가 붙인 백슬래시 제거
-    text = re.sub(r"\\([\[\]!_~<>*`#\-.(){}|])", r"\1", text)
+    text = re.sub(r"\\([\[\]!_~<>*`#+\-.(){}|])", r"\1", text)
     text = text.replace("~~", "~")
     # '저장용 파일명: ...' 꼬리말 제거
     text = re.sub(r"\s*저장용 파일명\s*:?[^\n]*", "", text)
@@ -65,6 +65,8 @@ def strip_internal_cost(text: str) -> str:
     out = text if text is not None else ""
     for pat in COST_STRIP_PATTERNS:
         out = pat.sub("", out)
+    # 원가 표기를 지운 뒤 빈 괄호만 남는 경우(예: '추가()') 정리
+    out = re.sub(r"\s*\(\s*\)", "", out)
     return out
 
 
